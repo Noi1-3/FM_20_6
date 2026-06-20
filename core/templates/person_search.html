@@ -1,0 +1,26 @@
+<html>
+<body>
+    <form method="get">
+        {{ form.as_p }}
+        <button type="submit">Пошук</button>
+    </form>
+    <hr>
+    {% for person in page_obj %}
+        <p>{{ person.full_name }} | {{ person.city }} | {{ person.info }}</p>
+    {% endfor %}
+
+    <div>
+        {% if page_obj.has_previous %}
+            <a href="?page=1{% if request.GET.full_name %}&full_name={{ request.GET.full_name }}{% endif %}{% if request.GET.city %}&city={{ request.GET.city }}{% endif %}">&laquo; перша</a>
+            <a href="?page={{ page_obj.previous_page_number }}{% if request.GET.full_name %}&full_name={{ request.GET.full_name }}{% endif %}{% if request.GET.city %}&city={{ request.GET.city }}{% endif %}">попередня</a>
+        {% endif %}
+
+        <span>Сторінка {{ page_obj.number }} з {{ page_obj.paginator.num_pages }}</span>
+
+        {% if page_obj.has_next %}
+            <a href="?page={{ page_obj.next_page_number }}{% if request.GET.full_name %}&full_name={{ request.GET.full_name }}{% endif %}{% if request.GET.city %}&city={{ request.GET.city }}{% endif %}">наступна</a>
+            <a href="?page={{ page_obj.paginator.num_pages }}{% if request.GET.full_name %}&full_name={{ request.GET.full_name }}{% endif %}{% if request.GET.city %}&city={{ request.GET.city }}{% endif %}">остання &raquo;</a>
+        {% endif %}
+    </div>
+</body>
+</html>

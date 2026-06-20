@@ -1,0 +1,16 @@
+<html>
+<body>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Відправити</button>
+    </form>
+    {% if data %}
+        <hr>
+        <p>Нік: {{ data.nickname }}</p>
+        <p>Email: {{ data.email }}</p>
+        <p>Оцінка: {{ data.rating }}</p>
+        <p>Досвід: {{ data.experience }}</p>
+    {% endif %}
+</body>
+</html>
